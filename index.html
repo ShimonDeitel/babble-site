@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Babble — Baby Names</title>
+<meta name="description" content="Swipe to save baby names you love — each with its meaning and origin. A calm, private, on-device way to build your shortlist." />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-alt:#f5f5f7;
+    --text:#1d1d1f;
+    --text-soft:#6e6e73;
+    --line:rgba(0,0,0,.10);
+    --card:#ffffff;
+    --accent:#007AFF;
+    --shadow:0 1px 3px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.04);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#000000;
+      --bg-alt:#1c1c1e;
+      --text:#f5f5f7;
+      --text-soft:#a1a1a6;
+      --line:rgba(255,255,255,.12);
+      --card:#1c1c1e;
+      --accent:#0A84FF;
+      --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+  section{padding:72px 0;}
+  h1,h2,h3{letter-spacing:-.02em;line-height:1.1;margin:0;}
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:10;
+    background:color-mix(in srgb,var(--bg) 80%,transparent);
+    backdrop-filter:saturate(180%) blur(20px);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:52px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;}
+  .brand svg{display:block;}
+  /* Hero */
+  .hero{text-align:center;padding-top:88px;padding-bottom:64px;}
+  .hero .mark{margin:0 auto 28px;width:96px;height:96px;}
+  .hero h1{font-size:clamp(40px,7vw,64px);font-weight:700;}
+  .hero .subtitle{margin-top:14px;font-size:clamp(19px,3vw,22px);color:var(--text-soft);font-weight:500;}
+  .hero .value{margin:20px auto 0;max-width:540px;font-size:18px;color:var(--text);}
+  .pill{
+    display:inline-flex;align-items:center;gap:10px;
+    margin-top:34px;
+    background:var(--accent);color:#fff;
+    padding:14px 28px;border-radius:14px;
+    font-size:17px;font-weight:600;
+    border:none;cursor:pointer;
+    transition:opacity .2s ease;
+  }
+  .pill:hover{opacity:.88;text-decoration:none;}
+  .pill svg{display:block;}
+  .price-note{margin-top:14px;font-size:14px;color:var(--text-soft);}
+  /* Section heads */
+  .sec-head{text-align:center;max-width:620px;margin:0 auto 48px;}
+  .sec-head h2{font-size:clamp(28px,4.5vw,40px);font-weight:700;}
+  .sec-head p{margin-top:14px;font-size:18px;color:var(--text-soft);}
+  /* Features */
+  .features{background:var(--bg-alt);}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:32px 28px;
+    box-shadow:var(--shadow);
+  }
+  .card .ico{
+    width:44px;height:44px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(0,122,255,.10);
+    margin-bottom:18px;
+  }
+  @media (prefers-color-scheme: dark){.card .ico{background:rgba(10,132,255,.16);}}
+  .card .ico svg{display:block;}
+  .card h3{font-size:20px;font-weight:600;margin-bottom:8px;}
+  .card p{margin:0;color:var(--text-soft);font-size:15.5px;}
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step;}
+  .step{padding:8px 4px;}
+  .step .num{
+    width:32px;height:32px;border-radius:50%;
+    border:1.5px solid var(--accent);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:600;font-size:15px;margin-bottom:16px;
+  }
+  .step h3{font-size:18px;font-weight:600;margin-bottom:6px;}
+  .step p{margin:0;color:var(--text-soft);font-size:15.5px;}
+  /* Compare */
+  .compare{background:var(--bg-alt);}
+  .table{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .row{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center;}
+  .row + .row{border-top:1px solid var(--line);}
+  .row > div{padding:16px 20px;font-size:15.5px;}
+  .row.head > div{font-weight:600;font-size:15px;}
+  .row.head .col-pro{color:var(--accent);}
+  .col-feat{color:var(--text);}
+  .col-free,.col-pro{text-align:center;color:var(--text-soft);}
+  .yes{color:var(--accent);}
+  .row .check{display:inline-block;vertical-align:middle;}
+  .compare .foot{
+    text-align:center;margin-top:22px;font-size:15px;color:var(--text-soft);
+  }
+  .compare .foot strong{color:var(--text);font-weight:600;}
+  /* Footer */
+  footer.site{border-top:1px solid var(--line);padding:48px 0;}
+  .foot-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;}
+  .foot-links{display:flex;flex-wrap:wrap;gap:24px;font-size:14px;}
+  .foot-links a{color:var(--text-soft);}
+  .foot-links a:hover{color:var(--text);}
+  .copyright{font-size:13px;color:var(--text-soft);}
+  @media (max-width:720px){
+    section{padding:56px 0;}
+    .grid,.steps{grid-template-columns:1fr;}
+    .row{grid-template-columns:1.4fr .8fr .8fr;}
+    .row > div{padding:14px 12px;font-size:14.5px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M13 19.5C9 16.6 6.5 14.4 6.5 11.6 6.5 9.7 8 8.3 9.8 8.3c1.2 0 2.4.6 3.2 1.7.8-1.1 2-1.7 3.2-1.7 1.8 0 3.3 1.4 3.3 3.3 0 2.8-2.5 5-6.5 7.9Z" fill="#007AFF"/>
+      </svg>
+      <span>Babble</span>
+    </div>
+    <nav class="foot-links" aria-label="Primary">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero wrap">
+    <svg class="mark" viewBox="0 0 96 96" role="img" aria-label="Babble app icon: a name card with a heart">
+      <rect x="2" y="2" width="92" height="92" rx="22" fill="var(--bg-alt)" stroke="var(--line)" stroke-width="1.5"/>
+      <rect x="22" y="24" width="52" height="40" rx="8" fill="none" stroke="var(--text)" stroke-width="2.4"/>
+      <line x1="30" y1="36" x2="56" y2="36" stroke="var(--text-soft)" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="30" y1="45" x2="48" y2="45" stroke="var(--text-soft)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M62 60.5c-5.4-3.7-8.6-6.5-8.6-10.1 0-2.5 2-4.4 4.4-4.4 1.6 0 3.1.8 4.2 2.2 1.1-1.4 2.6-2.2 4.2-2.2 2.4 0 4.4 1.9 4.4 4.4 0 3.6-3.2 6.4-8.6 10.1Z" fill="#007AFF"/>
+    </svg>
+    <h1>Babble</h1>
+    <p class="subtitle">Find and save the perfect name</p>
+    <p class="value">Swipe through a curated deck of baby names — each with its meaning and origin — and keep the ones you love.</p>
+    <a class="pill" href="#" aria-label="Download Babble on the App Store">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+        <path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.5-.8.9-1.6 1.2-2.5-2.7-1-2.4-4-2.4-4.2Zm-2.3-7.7c.6-.8 1.1-1.9.9-3-1 .1-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4Z"/>
+      </svg>
+      <span>Download on the App Store</span>
+    </a>
+    <p class="price-note">Free to use. Optional Pro unlock $0.99 — one time, no subscription.</p>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>A calmer way to choose</h2>
+        <p>No accounts to chase, no ads, no noise. Just names — and the story behind each one.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="4" width="14" height="16" rx="3"/><path d="M19 9l3 1.5-3 1.5"/>
+            </svg>
+          </div>
+          <h3>Swipe to save</h3>
+          <p>Glide through a deck of name cards. Swipe right on the ones you love, left on the ones you don't.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <h3>Meaning &amp; origin</h3>
+          <p>Every name shows its origin, meaning, syllable count, and a small popularity trend over the years.</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7h10M4 12h7M4 17h12"/><circle cx="19" cy="9" r="2"/>
+            </svg>
+          </div>
+          <h3>Build your shortlist</h3>
+          <p>Keep your favorites in a collection you can revisit any time, and share a family shortlist with a partner.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How it works</h2>
+        <p>From first swipe to a name you both love, in three simple steps.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <h3>Browse the deck</h3>
+          <p>Open Babble and start swiping through a curated catalog of baby names. Filter by gender to focus your search.</p>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <h3>Save the keepers</h3>
+          <p>Tap the heart or swipe right to add a name to your collection. Read the full meaning and origin any time.</p>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <h3>Decide together</h3>
+          <p>Revisit your shortlist, compare favorites, and share a clean shortlist card with your partner.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE VS PRO -->
+  <section class="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Free, with an optional Pro</h2>
+        <p>The whole catalog is free. Pro is a single $0.99 purchase that adds a few conveniences — it never gates the core.</p>
+      </div>
+      <div class="table" role="table" aria-label="Free versus Pro feature comparison">
+        <div class="row head" role="row">
+          <div class="col-feat" role="columnheader">Feature</div>
+          <div class="col-free" role="columnheader">Free</div>
+          <div class="col-pro" role="columnheader">Pro · $0.99</div>
+        </div>
+        <div class="row" role="row">
+          <div class="col-feat" role="cell">Browse the full name catalog</div>
+          <div class="col-free yes" role="cell"><span class="check" aria-label="Included">Yes</span></div>
+          <div class="col-pro yes" role="cell"><span class="check" aria-label="Included">Yes</span></div>
+        </div>
+        <div class="row" role="row">
+          <div class="col-feat" role="cell">Gender filter</div>
+          <div class="col-free yes" role="cell"><span class="check" aria-label="Included">Yes</span></div>
+          <div class="col-pro yes" role="cell"><span class="check" aria-label="Included">Yes</span></div>
+        </div>
+        <div class="row" role="row">
+          <div class="col-feat" role="cell">Saved collections</div>
+          <div class="col-free" role="cell">One</div>
+          <div class="col-pro yes" role="cell">Unlimited</div>
+        </div>
+        <div class="row" role="row">
+          <div class="col-feat" role="cell">Origin &amp; length filters</div>
+          <div class="col-free" role="cell"><span aria-label="Not included">—</span></div>
+          <div class="col-pro yes" role="cell"><span class="check" aria-label="Included">Yes</span></div>
+        </div>
+        <div class="row" role="row">
+          <div class="col-feat" role="cell">Partner shortlist share card</div>
+          <div class="col-free" role="cell"><span aria-label="Not included">—</span></div>
+          <div class="col-pro yes" role="cell"><span class="check" aria-label="Included">Yes</span></div>
+        </div>
+      </div>
+      <p class="foot"><strong>One-time $0.99.</strong> No subscription, ever. Buy it once and it's yours.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div class="copyright">Copyright 2026 Shimon Deitel. All rights reserved.</div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:s0533495227@gmail.com">Support</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
